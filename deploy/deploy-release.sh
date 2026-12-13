@@ -10,7 +10,7 @@ root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 [[ ${DB_IMAGE:-} =~ ^ghcr\.io/kaptenjon/var-plats-postgis@sha256:[a-f0-9]{64}$ ]]
 for flag in AUTHENTICATION_ENABLED REPORTING_WORKFLOW_ENABLED REPORTING_PUBLIC_WRITES \
     REPORTING_FLAGS_ENABLED REPORTING_ARCHIVE_ENABLED REPORTING_CONFIRMATION_WITHDRAWAL_ENABLED \
-    REPORTING_POINTS_ENABLED RATE_LIMITS_ENABLED PHOTOS_ENABLED; do
+    REPORTING_POINTS_ENABLED REPORTING_DIRECT_PUBLISH REPORTING_HIDE_ON_FLAG RATE_LIMITS_ENABLED PHOTOS_ENABLED; do
     [[ ${!flag:-false} =~ ^(true|false)$ ]] || {
         echo "$flag måste vara true eller false." >&2
         exit 1

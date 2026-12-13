@@ -40,6 +40,8 @@ services:
       Reporting__ArchiveEnabled: ${REPORTING_ARCHIVE_ENABLED:-false}
       Reporting__ConfirmationWithdrawalEnabled: ${REPORTING_CONFIRMATION_WITHDRAWAL_ENABLED:-false}
       Reporting__PointsEnabled: ${REPORTING_POINTS_ENABLED:-false}
+      Reporting__DirectPublish: ${REPORTING_DIRECT_PUBLISH:-false}
+      Reporting__HideOnFlag: ${REPORTING_HIDE_ON_FLAG:-false}
       # Samma standardvärden som appsettings.json; används bara när poäng är påslagna.
       Points__ConfirmedActionPoints: ${POINTS_CONFIRMED_ACTION_POINTS:-10}
       Points__MaxGiftPerTransfer: ${POINTS_MAX_GIFT_PER_TRANSFER:-10}

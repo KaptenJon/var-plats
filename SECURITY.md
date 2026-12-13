@@ -34,13 +34,15 @@ inte löser:
       regelversion `poang-v1`); ägaren har inte beslutat andra värden.
       Spärrar, bedrägeribedömning och administratörsåterkallelse av poäng saknas.
 
-## Direktpublicering och döljande vid anmälan (avstängt, inte i releasen)
+## Direktpublicering och döljande vid anmälan (påslaget i releasen, ägarundantag)
 
 Ägaren beslutade 2026-11-20 om en ny modereringsmodell: rapporter ska inte
 behöva godkännas i förväg, men anmält innehåll ska försvinna direkt och gå till
-en moderator. Koden finns bakom två egna brytare, båda `false` som standard och
-inte påslagna i `release.yml`, `compose.yml` eller `.env.example`. Att slå på dem
-i releasen är ett separat ägarsteg.
+en moderator. Koden finns bakom två egna brytare, båda `false` som standard i
+`compose.yml` och `.env.example`. **Ägaren beslutade 2026-12-13 att slå på båda i
+`release.yml` som ett uttryckligt undantag**, trots att förutsättningarna nedan
+(bemannad kö med svarstid, eget beslut om tröskeln och uppdaterade villkor och
+integritetsinformation) fortfarande är öppna. Undantaget gör inte kraven klara.
 
 - `Reporting:DirectPublish` kräver `Reporting:WorkflowEnabled` och
   `Reporting:PublicWrites` (uppstarten stoppas annars) och lättar inte på några
@@ -64,7 +66,7 @@ i releasen är ett separat ägarsteg.
   kan ändå dölja innehåll tills en moderator återställer det; överklaganden och
   historik över döljanden saknas.
 
-Före aktivering krävs dessutom, utöver punkterna ovan: bemannad granskningskö
+Öppet trots ägarundantaget (krävs för en lansering), utöver punkterna ovan: bemannad granskningskö
 med svarstid för både dolt och direktpublicerat innehåll, ägarens beslut om
 tröskeln och uppdaterade villkor och integritetsinformation (texterna under
 `docs/legal/` beskriver inte den här modellen och behöver ägargranskning).
