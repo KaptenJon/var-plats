@@ -327,16 +327,19 @@ Alla brytare är `false` i Compose-exemplet och i `.env.example`. Release-workfl
 sätter dem till `true`; det kräver fungerande OAuth-konfiguration och de manuella
 databasstegen nedan.
 
-## Direktpublicering och döljande vid anmälan (avstängt, separat ägarsteg)
+## Direktpublicering och döljande vid anmälan
 
 Ägarbeslut 2026-11-20: rapporter ska inte behöva godkännas i förväg, men anmält
 innehåll ska försvinna direkt och gå till en moderator. Koden finns bakom
 `Reporting:DirectPublish` och `Reporting:HideOnFlag`, båda `false` som standard.
-**De är inte påslagna i `release.yml`, `compose.yml` eller `.env.example`.** Att
-slå på dem i releasen är ett eget ägarsteg (lägg till dem i workflowens
-miljövariabler och i Compose-filen); ingen migration, grant eller ändring i
-deploy-preflighten behövs, eftersom båda bara använder tabeller och behörigheter
-som redan krävs av arbetsflödet, bilderna och anmälningarna.
+Ägaren beslutade 2026-12-13 att slå på båda i releasen
+(`REPORTING_DIRECT_PUBLISH` och `REPORTING_HIDE_ON_FLAG` i `release.yml`, som
+Compose skickar vidare som `Reporting__DirectPublish` och
+`Reporting__HideOnFlag`). `compose.yml` och `.env.example` har fortfarande
+`false` som standard. Ingen migration, grant eller ändring i deploy-preflighten
+behövs, eftersom båda bara använder tabeller och behörigheter som redan krävs av
+arbetsflödet, bilderna och anmälningarna. Rollback: sätt värdena till `"false"`
+och tagga en ny release.
 
 | Inställning | Standard | Krav (annars stoppas uppstarten) |
 |---|---|---|

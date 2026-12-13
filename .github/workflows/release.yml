@@ -74,6 +74,8 @@ jobs:
           REPORTING_ARCHIVE_ENABLED: "true"
           REPORTING_CONFIRMATION_WITHDRAWAL_ENABLED: "true"
           REPORTING_POINTS_ENABLED: "true"
+          REPORTING_DIRECT_PUBLISH: "true"
+          REPORTING_HIDE_ON_FLAG: "true"
           # Poängvärden: kodens standardvärden, uttryckligen satta. Ägaren har inte
           # beslutat egna belopp eller gränser; ändra här (och RuleVersion) vid beslut.
           POINTS_CONFIRMED_ACTION_POINTS: "10"
