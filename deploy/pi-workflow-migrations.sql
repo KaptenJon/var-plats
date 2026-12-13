@@ -50,7 +50,7 @@ DO $EF$
 BEGIN
     IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261108154722_ReportReviewWorkflow') THEN
     INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
-    VALUES ('20261108154722_ReportReviewWorkflow', '11.0.0-rc.3.26522.148');
+    VALUES ('20261108154722_ReportReviewWorkflow', '11.0.1');
     END IF;
 END $EF$;
 COMMIT;
@@ -113,7 +113,7 @@ DO $EF$
 BEGIN
     IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261108162158_ReportActionsAndConfirmations') THEN
     INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
-    VALUES ('20261108162158_ReportActionsAndConfirmations', '11.0.0-rc.3.26522.148');
+    VALUES ('20261108162158_ReportActionsAndConfirmations', '11.0.1');
     END IF;
 END $EF$;
 COMMIT;
@@ -213,7 +213,7 @@ DO $EF$
 BEGIN
     IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261108164953_ReportPhotos') THEN
     INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
-    VALUES ('20261108164953_ReportPhotos', '11.0.0-rc.3.26522.148');
+    VALUES ('20261108164953_ReportPhotos', '11.0.1');
     END IF;
 END $EF$;
 COMMIT;
@@ -274,7 +274,7 @@ DO $EF$
 BEGIN
     IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261119061342_ContentFlags') THEN
     INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
-    VALUES ('20261119061342_ContentFlags', '11.0.0-rc.3.26522.148');
+    VALUES ('20261119061342_ContentFlags', '11.0.1');
     END IF;
 END $EF$;
 COMMIT;
@@ -333,7 +333,7 @@ DO $EF$
 BEGIN
     IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261119222822_ReportArchive') THEN
     INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
-    VALUES ('20261119222822_ReportArchive', '11.0.0-rc.3.26522.148');
+    VALUES ('20261119222822_ReportArchive', '11.0.1');
     END IF;
 END $EF$;
 COMMIT;
@@ -375,7 +375,7 @@ DO $EF$
 BEGIN
     IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261120080000_ConfirmationWithdrawals') THEN
     INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
-    VALUES ('20261120080000_ConfirmationWithdrawals', '11.0.0-rc.3.26522.148');
+    VALUES ('20261120080000_ConfirmationWithdrawals', '11.0.1');
     END IF;
 END $EF$;
 COMMIT;
@@ -474,7 +474,7 @@ DO $EF$
 BEGIN
     IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261120090000_Points') THEN
     INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
-    VALUES ('20261120090000_Points', '11.0.0-rc.3.26522.148');
+    VALUES ('20261120090000_Points', '11.0.1');
     END IF;
 END $EF$;
 COMMIT;

@@ -7,7 +7,7 @@ i `LICENSE`; tredjepartskomponenter har separata villkor.
 ## Prova lokalt
 
 Installera SDK **11.0.100**, exakt enligt `global.json` (.NET 11, stabil release).
-EF Core-, Identity- och Npgsql-paketen är fortfarande RC 3; se docs/versions.md.
+EF Core-, Identity- och Npgsql-paketen är stabila (GA) versioner; se docs/versions.md.
 SDK:n finns för Windows x64 och Linux ARM64 i Microsofts release-metadata.
 
 ```powershell
