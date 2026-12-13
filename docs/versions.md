@@ -1,23 +1,27 @@
 # Versionsunderlag
 
 Kontrollerat 2026-11-03 mot faktiska paketindex och release-metadata; SDK och
-container-avbilder uppdaterade till stabil .NET 11 2026-11-19. Uppdatera som en
+container-avbilder uppdaterade till stabil .NET 11 2026-11-19; NuGet-paketen
+uppdaterade till GA/senaste stabila 2026-12-13. Uppdatera som en
 sammanhållen kompatibilitetsändring.
 
 | Komponent | Låst version |
 |---|---|
 | .NET SDK | 11.0.100 |
 | Container-avbilder (bygg / körning) | dotnet/sdk:11.0.100 / dotnet/aspnet:11.0.0, låsta OCI-digests i Dockerfile |
-| ASP.NET Core / EF Core | 11.0.0-rc.3.26522.148 |
-| Npgsql EF Core + NetTopologySuite | 11.0.0-rc.3 |
-| Aspire hosting (`Aspire.Hosting.*`, utan AppHost SDK) | 17.0.0 |
-| Radzen.Blazor | 12.1.10 |
-| OpenTelemetry | 1.20.1 |
+| ASP.NET Core- / EF Core-paket (NuGet) | 11.0.1 |
+| Npgsql EF Core + NetTopologySuite | 11.0.0 |
+| Aspire hosting (`Aspire.Hosting.*`, utan AppHost SDK) | 17.0.1 |
+| Radzen.Blazor | 13.7.0 |
+| OpenTelemetry | 1.21.0 (senaste stabila; 1.22 finns bara som RC) |
+| SkiaSharp + NativeAssets.Linux.NoDependencies | 4.159.0 (flyttas tillsammans) |
+| Magick.NET-Q8-AnyCPU | 15.1.2 |
 | Leaflet | 1.9.4 |
 | PostgreSQL bas | 18-bookworm, låst OCI-digest i Dockerfile |
 | PostGIS vid lokalt verifieringsbygge | 3.7, från PostgreSQL:s Debian-paketförråd |
 
-Npgsql RC3:s nuspec kräver exakt EF RC3 ovan. Radzen har net10-assets som används
+Npgsql 11.0.0 kräver EF Core `[11.0.0, 12.0.0)`; EF, Identity och Npgsql
+uppdateras ändå tillsammans. Radzen har net10-assets som används
 av net11; solutionens build/test kontrollerar kompatibilitet. Aspire använder
 senaste verifierade stabila paket, inte en antagen ".NET 11 Aspire". AppHost är ett
 vanligt `Microsoft.NET.Sdk`-projekt (det föråldrade `Aspire.AppHost.Sdk` används inte)
@@ -42,7 +46,7 @@ för säkerhetsfixar, med ny version och granskad diff.
 ## Källor
 
 - [.NET 11 release-metadata](https://builds.dotnet.microsoft.com/dotnet/release-metadata/11.0/releases.json)
-- [Npgsql EF RC3 nuspec](https://api.nuget.org/v3-flatcontainer/npgsql.entityframeworkcore.postgresql/11.0.0-rc.3/npgsql.entityframeworkcore.postgresql.nuspec)
+- [Npgsql EF 11.0.0 nuspec](https://api.nuget.org/v3-flatcontainer/npgsql.entityframeworkcore.postgresql/11.0.0/npgsql.entityframeworkcore.postgresql.nuspec)
 - [NuGet](https://www.nuget.org/) – paketindex och nuspec för respektive paket ovan
 - [Aspire](https://aspire.dev/) och [Radzen](https://blazor.radzen.com/)
 - [.NET på ARM-enheter](https://learn.microsoft.com/dotnet/iot/deployment)

@@ -110,7 +110,7 @@ jobs:
             find /app/third-party-notices/nuget -type f -path "*SkiaSharp.NativeAssets.Linux.NoDependencies*" -iname THIRD-PARTY-NOTICES.txt -print -quit | grep -q .
             test -s /app/third-party-notices/nuget-packages.json
             grep -q "NetTopologySuite.IO.PostGis" /app/third-party-notices/nuget-packages.json
-            grep -q "80d8318173db37bd2ee9f3b53c4c736a1267e689" /app/third-party-notices/nuget-packages.json
+            grep -q "6ae4bd45160b9de0b6e16f7f7a30602ab452b817" /app/third-party-notices/nuget-packages.json
           '
           docker compose -f deploy/compose.yml exec -T db psql -U varplats -d varplats -v ON_ERROR_STOP=1 \
             -c "CREATE ROLE varplats_reader NOLOGIN;"
