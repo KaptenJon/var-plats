@@ -89,8 +89,8 @@ annat konto bekräftar en åtgärd, så gåvor provas enklast med två medlemmar
 | Kod för åtgärdsuppgifter och bekräftelser från andra konton, avstängd som standard men påslagen i Pi-releasen | Tvister och skydd mot samordnad manipulation |
 | Kod för att ta tillbaka en egen bekräftelse med sparad historik, avstängd bakom `Reporting:ConfirmationWithdrawalEnabled` men påslagen i Pi-releasen | Överklagande av bekräftelser |
 | Kod för att anmäla rapporter och åtgärdstexter till administratörer, avstängd bakom `Reporting:FlagsEnabled` | Överklaganden och skydd mot falska anmälningar |
-| Kod för direktpublicering av rapporter utan förhandsgranskning, avstängd bakom `Reporting:DirectPublish` (inte påslagen i releasen) | Granskning i efterhand med svarstid |
-| Kod som döljer anmält innehåll direkt i väntan på granskning, avstängd bakom `Reporting:HideOnFlag` (inte påslagen i releasen) | Överklagande av dolt innehåll och skydd mot många konton som anmäler tillsammans |
+| Kod för direktpublicering av rapporter utan förhandsgranskning, bakom `Reporting:DirectPublish` (påslagen i releasen sedan 2026-12-13, ägarundantag) | Granskning i efterhand med svarstid |
+| Kod som döljer anmält innehåll direkt i väntan på granskning, bakom `Reporting:HideOnFlag` (påslagen i releasen sedan 2026-12-13, ägarundantag) | Överklagande av dolt innehåll och skydd mot många konton som anmäler tillsammans |
 | Kod för att arkivera och återställa rapporter, avstängd bakom `Reporting:ArchiveEnabled` | Sammanslagning av dubbletter |
 | Skrivgränser per konto och gräns för läs-API:t, avstängda bakom `Reporting:RateLimits:Enabled` | Delade gränser mellan flera instanser och skydd mot många konton (Sybil) |
 | Kod för poäng vid bekräftade åtgärder, hjärtan och poänggåvor, avstängd bakom `Reporting:PointsEnabled` men påslagen i Pi-releasen | Bedrägeribedömning, spärrar och administratörsåterkallelse av poäng |
@@ -132,10 +132,10 @@ villkor och integritetsinformation, bemannad granskningskö, prov av backup och
 återställning, prov av clamd på ARM64 och lastprov på Pi:n är fortfarande öppna.
 Organisationsbevakning blir inte officiell kommunal felanmälan.
 
-**Ägarbeslut om modereringsmodellen (2026-11-20, kod finns men är avstängd):**
+**Ägarbeslut om modereringsmodellen (2026-11-20; påslagen i releasen 2026-12-13):**
 ägaren vill inte att varje rapport ska kräva godkännande, men anmält innehåll
 ska försvinna direkt och gå till en moderator. Två egna brytare, båda `false`
-som standard och **inte** påslagna i `release.yml` (det är ett separat ägarsteg):
+som standard i Compose men påslagna i `release.yml` sedan ägarbeslutet 2026-12-13 (ett uttryckligt undantag från de öppna lanseringskraven i SECURITY.md):
 
 - `Reporting:DirectPublish` kräver `Reporting:WorkflowEnabled` och
   `Reporting:PublicWrites`. Ett inloggat medlemskontos rapport publiceras i

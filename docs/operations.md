@@ -370,7 +370,11 @@ Drift med brytarna på:
 `Reporting:ConfirmationWithdrawalEnabled` (tillagd efter att #36 mergats),
 `Reporting:PointsEnabled` (tillagd efter att #37 mergats),
 `Reporting:RateLimits:Enabled` och `Photos:Enabled` (utöver den redan påslagna
-autentiseringen). Startkontrollerna i `Program.cs` är oförändrade.
+autentiseringen). Sedan ägarbeslutet 2026-12-13 slår releasen också på
+`Reporting:DirectPublish` och `Reporting:HideOnFlag` (se
+[Direktpublicering och döljande vid anmälan](#direktpublicering-och-döljande-vid-anmälan)),
+som ett uttryckligt undantag från de öppna kraven i SECURITY.md.
+Startkontrollerna i `Program.cs` är oförändrade.
 
 Poängvärdena i releasen är kodens standardvärden, nu uttryckligen satta i
 `release.yml`: 10 poäng per bekräftad åtgärd (`POINTS_CONFIRMED_ACTION_POINTS`),
