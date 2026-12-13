@@ -7,8 +7,8 @@ sammanhållen kompatibilitetsändring.
 
 | Komponent | Låst version |
 |---|---|
-| .NET SDK | 11.0.100 |
-| Container-avbilder (bygg / körning) | dotnet/sdk:11.0.100 / dotnet/aspnet:11.0.0, låsta OCI-digests i Dockerfile |
+| .NET SDK | 11.0.101 |
+| Container-avbilder (bygg / körning) | dotnet/sdk:11.0.101 / dotnet/aspnet:11.0.1, låsta OCI-digests i Dockerfile |
 | ASP.NET Core- / EF Core-paket (NuGet) | 11.0.1 |
 | Npgsql EF Core + NetTopologySuite | 11.0.0 |
 | Aspire hosting (`Aspire.Hosting.*`, utan AppHost SDK) | 17.0.1 |
@@ -17,7 +17,7 @@ sammanhållen kompatibilitetsändring.
 | SkiaSharp + NativeAssets.Linux.NoDependencies | 4.159.0 (flyttas tillsammans) |
 | Magick.NET-Q8-AnyCPU | 15.1.2 |
 | Leaflet | 1.9.4 |
-| PostgreSQL bas | 18-bookworm, låst OCI-digest i Dockerfile |
+| PostgreSQL bas | 19-bookworm, låst OCI-digest i Dockerfile |
 | PostGIS vid lokalt verifieringsbygge | 3.7, från PostgreSQL:s Debian-paketförråd |
 
 Npgsql 11.0.0 kräver EF Core `[11.0.0, 12.0.0)`; EF, Identity och Npgsql
@@ -35,9 +35,9 @@ inklusive BSD-licensen. Node krävs bara vid uppdatering, inte i runtime.
 
 Containerbaser är digest-låsta. Taggen är läsbar dokumentation, digest är identitet.
 PostGIS installeras från PostgreSQL-basens signerade Debian-paketförråd vid bygge,
-med paket för samma PostgreSQL-majorversion. PostgreSQL 18:s `PGDATA` ligger som
-standard i `/var/lib/postgresql/18/docker`; Compose monterar därför datavolymen
-på `/var/lib/postgresql`. En uppgradering från 17 kräver separat datamigrering
+med paket för samma PostgreSQL-majorversion. PostgreSQL 19:s `PGDATA` ligger som
+standard i `/var/lib/postgresql/19/docker`; Compose monterar därför datavolymen
+på `/var/lib/postgresql`. En uppgradering från en äldre majorversion (17 eller 18) kräver separat datamigrering
 och verifierad backup; se [driftguiden](operations.md#första-lokala-driftprovet).
 APT-transitiva paket är **inte byte-reproducerbart låsta**; publicerade release-images
 ska därför användas via digest för identisk drift. Uppdatera och bygg om regelbundet

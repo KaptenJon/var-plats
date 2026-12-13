@@ -64,8 +64,8 @@ curl --fail http://localhost:8080/health/ready
 
 Byt `WEB_IMAGE` och `DB_IMAGE` i `.env` till release-imagernas **digests** och använd
 `up -d --no-build` när en granskad version har publicerats.
-Databasen initieras endast vid en tom datakatalog. PostgreSQL 18 använder
-`/var/lib/postgresql/18/docker` som standard för `PGDATA`; därför monteras
+Databasen initieras endast vid en tom datakatalog. PostgreSQL 19 använder
+`/var/lib/postgresql/19/docker` som standard för `PGDATA`; därför monteras
 Compose-volymen på `/var/lib/postgresql`. PostgreSQL 17 använde
 `/var/lib/postgresql/data`. Att byta image-majorversion uppgraderar inte klustret:
 en gammal volym innehåller PostgreSQL 17-data under `data/`, medan PostgreSQL 18
