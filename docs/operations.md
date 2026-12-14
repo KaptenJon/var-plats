@@ -64,12 +64,18 @@ curl --fail http://localhost:8080/health/ready
 
 Byt `WEB_IMAGE` och `DB_IMAGE` i `.env` till release-imagernas **digests** och använd
 `up -d --no-build` när en granskad version har publicerats.
-Databasen initieras endast vid en tom datakatalog. PostgreSQL 19 använder
-`/var/lib/postgresql/19/docker` som standard för `PGDATA`; därför monteras
-Compose-volymen på `/var/lib/postgresql`. PostgreSQL 17 använde
-`/var/lib/postgresql/data`. Att byta image-majorversion uppgraderar inte klustret:
-en gammal volym innehåller PostgreSQL 17-data under `data/`, medan PostgreSQL 18
-kan initiera ett nytt kluster under `18/docker`. Gör en separat, granskad
+Databasen initieras endast vid en tom datakatalog. Varje majorversion har en egen
+standardsökväg för `PGDATA`: PostgreSQL 17 `/var/lib/postgresql/data`,
+PostgreSQL 18 `/var/lib/postgresql/18/docker` och PostgreSQL 19
+`/var/lib/postgresql/19/docker`. Compose-volymen monteras därför på
+`/var/lib/postgresql`. `deploy/postgis/Dockerfile` bygger PostgreSQL 19 (CI,
+lokal utveckling och nya installationer), men **Pi:n kör fortfarande
+PostgreSQL 18**: `DB_IMAGE` i Pi:ns `.env` är pinnad till den äldre
+`var-plats-postgis`-imagen och releasen byter aldrig databasimagen. Byt inte
+`DB_IMAGE` till en 19-image mot den befintliga volymen: 19 hittar inget kluster
+under `19/docker`, initierar ett nytt tomt kluster bredvid 18-datan och appen
+ser en tom databas. Att byta image-majorversion uppgraderar alltså aldrig
+klustret. Gör en separat, granskad
 majoruppgradering med verifierad backup och `pg_dump`/`pg_restore` eller en
 validerad `pg_upgrade`-procedur till en ny datavolym. Verifiera rapportantal,
 koordinater och PostGIS innan trafik flyttas. Behåll den gamla volymen tills
