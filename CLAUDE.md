@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-The SDK is pinned exactly in `global.json` (.NET 11.0.100, `rollForward: disable`); EF Core/Identity (11.0.1) and Npgsql (11.0.0) are GA; keep them moving together. `TreatWarningsAsErrors` is on for all projects.
+The SDK is pinned exactly in `global.json` (.NET 11.0.101, `rollForward: disable`); EF Core/Identity (11.0.1) and Npgsql (11.0.0) are GA; keep them moving together. `TreatWarningsAsErrors` is on for all projects.
 
 ```powershell
 dotnet restore --locked-mode
