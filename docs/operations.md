@@ -68,19 +68,38 @@ Databasen initieras endast vid en tom datakatalog. Varje majorversion har en ege
 standardsökväg för `PGDATA`: PostgreSQL 17 `/var/lib/postgresql/data`,
 PostgreSQL 18 `/var/lib/postgresql/18/docker` och PostgreSQL 19
 `/var/lib/postgresql/19/docker`. Compose-volymen monteras därför på
-`/var/lib/postgresql`. `deploy/postgis/Dockerfile` bygger PostgreSQL 19 (CI,
-lokal utveckling och nya installationer), men **Pi:n kör fortfarande
-PostgreSQL 18**: `DB_IMAGE` i Pi:ns `.env` är pinnad till den äldre
-`var-plats-postgis`-imagen och releasen byter aldrig databasimagen. Byt inte
-`DB_IMAGE` till en 19-image mot den befintliga volymen: 19 hittar inget kluster
-under `19/docker`, initierar ett nytt tomt kluster bredvid 18-datan och appen
-ser en tom databas. Att byta image-majorversion uppgraderar alltså aldrig
-klustret. Gör en separat, granskad
-majoruppgradering med verifierad backup och `pg_dump`/`pg_restore` eller en
-validerad `pg_upgrade`-procedur till en ny datavolym. Verifiera rapportantal,
-koordinater och PostGIS innan trafik flyttas. Behåll den gamla volymen tills
-återställning och drift är verifierade; radera eller återanvänd den aldrig som
-uppgraderingsmetod.
+`/var/lib/postgresql`. `deploy/postgis/Dockerfile` bygger PostgreSQL 19.
+
+Releasen byter aldrig databasimagen; `DB_IMAGE` i Pi:ns `.env` styr den. Att byta
+image-majorversion uppgraderar aldrig klustret, och PostgreSQL 19:s image vägrar
+starta om en annan versions data ligger på samma volym. En majoruppgradering
+görs därför för hand, med verifierad backup och `pg_dump`/`pg_restore`.
+
+**Pi:n uppgraderades från PostgreSQL 18.6 till 19.0 den 14 december 2026**
+(ägarbeslut), med PostGIS 3.7.0 i båda:
+
+1. Webben stoppades (`docker stop varplats-web-1`, behåller releasens miljö),
+   och `pg_dump -Fc`, `pg_dumpall --globals-only` och radantal togs ur 18
+   (`~/varplats-backup/pg18-final-*`).
+2. `18/` kopierades till den separata volymen `varplats_postgres18-backup`.
+   Kopian verifierades genom att starta 18 på den och jämföra radantalen.
+3. `18/` togs bort från `varplats_postgres-data`. En tillfällig 19-container utan
+   nätverk och utan init-SQL initierade `19/docker`, och roller och dump lästes
+   in. Radantal, migreringar, körrollens behörigheter, PostGIS-version och
+   koordinater jämfördes med 18 och var identiska.
+4. `DB_IMAGE` sattes till PostGIS 19-imagen
+   (`ghcr.io/kaptenjon/var-plats-postgis@sha256:b519cfd4…`, byggd från
+   `deploy/postgis/Dockerfile` på Pi:n och pushad till GHCR). `db` startades om
+   via Compose och webben startades igen. Den gamla `.env` sparades i
+   `~/varplats-backup/`.
+
+**Rollback till 18:** stoppa webben och `db`, flytta `19/` åt sidan i
+`varplats_postgres-data`, kopiera tillbaka `18/` från
+`varplats_postgres18-backup`, sätt `DB_IMAGE` till 18-imagen
+(`…@sha256:ddd8e7d8…`) och starta `db` och webben. Skrivningar som gjorts efter
+uppgraderingen finns då bara i 19-klustret. Behåll `varplats_postgres18-backup`
+och dumparna tills 19 har körts stabilt och en återställning av en 19-backup är
+provad.
 
 Anslut via lokal SSH-tunnel vid prov. Före publik läsning krävs domän,
 `PUBLIC_HOST`, TLS-reverse-proxy, brandvägg och övervakning. Proxyn ligger utanför
